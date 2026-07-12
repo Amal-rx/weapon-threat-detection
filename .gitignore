@@ -1,0 +1,11 @@
+# Block the entire massive dataset folder
+Security System/datasets/
+
+# Block any training artifacts or logs
+handgun_security_v1/
+handgun_security_v12/
+
+# Block generic heavy image/data formats
+*.png
+*.jpg
+*.csv
