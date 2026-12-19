@@ -4,8 +4,8 @@ A real-time security-camera system that doesn't just detect a handgun — it est
 
 Most weapon detectors fire on any visible gun. This project combines a custom-trained **YOLOv8 pistol detector** with **YOLOv8-pose** keypoints and simple arm geometry, so a holstered or lowered weapon scores lower than an arm extended and aiming.
 
-![Validation predictions](docs/val_batch0_pred.jpg)
-*Custom detector on validation images (confidence shown per box).*
+![Live demo: DANGER triggered](docs/demo.jpg)
+*Live webcam test: gun detected (70%), extended-arm posture classified as a threat, score 8/8 → alarm.*
 
 ---
 
@@ -41,12 +41,17 @@ Detector trained on 2,666 images and evaluated on 446 held-out validation images
 | mAP@0.5 | **0.808** |
 | mAP@0.5:0.95 | 0.554 |
 
-Best mAP@0.5:0.95 was 0.562 at epoch 87. Validation losses flatten after ~60 epochs, so the model isn't heavily overfitting.
+Best mAP@0.5:0.95 was 0.562 at epoch 87.
+
+**Speed (live, on GPU):** ~6 ms per frame for the pistol detector (416 px) and ~9 ms for pose (640 px), so the full pipeline runs comfortably in real time. Validation losses flatten after ~60 epochs, so the model isn't heavily overfitting.
 
 <p float="left">
   <img src="docs/results.png" width="62%" />
   <img src="docs/BoxPR_curve.png" width="36%" />
 </p>
+
+![Validation predictions](docs/val_batch0_pred.jpg)
+*Custom detector on validation images (confidence shown per box).*
 
 Confusion matrix: [`docs/confusion_matrix_normalized.png`](docs/confusion_matrix_normalized.png) · Label distribution: [`docs/labels.jpg`](docs/labels.jpg)
 
