@@ -3,6 +3,7 @@
 A real-time security camera that detects a handgun **and** checks whether the person holding it is aiming, so it only alarms on an actual threat.
 
 ![Live demo: DANGER triggered](docs/demo.jpg)
+
 *Live test: gun detected (70%), extended arm classified as a threat, score 8/8 → alarm.*
 
 ## How it works
