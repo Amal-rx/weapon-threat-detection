@@ -1,0 +1,5 @@
+ultralytics>=8.0
+opencv-python
+numpy
+# optional: only for the planned motor-tracking feature
+# pyserial

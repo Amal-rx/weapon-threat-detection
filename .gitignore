@@ -1,11 +1,27 @@
-# Block the entire massive dataset folder
+# Datasets (download separately — see README)
 Security System/datasets/
 
-# Block any training artifacts or logs
+# Training artifacts and logs
 handgun_security_v1/
 handgun_security_v12/
+Security System/runs/detect/handgun_security_v1/
 
-# Block generic heavy image/data formats
+# Heavy image/data/model formats (stock YOLO weights auto-download)
 *.png
 *.jpg
 *.csv
+*.pt
+*.mp4
+
+# Keep the figures used in the README
+!docs/*.png
+!docs/*.jpg
+
+# Editor and Python cache
+.idea/
+__pycache__/
+*.pyc
+.venv/
+
+# empty placeholder file
+Security System/cv.py

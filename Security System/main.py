@@ -1,15 +1,23 @@
 from ultralytics import YOLO
 import cv2
 import numpy as np
-import winsound
+from pathlib import Path
+
+try:
+    import winsound  # Windows-only beep
+except ImportError:
+    winsound = None
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
-# the Ai was used only for the calculation "every numpy use (not really i fixed lots of stuff)"
+# Note: AI assistance was used for parts of the NumPy geometry (angle/distance math);
+# I reviewed and fixed much of it myself.
 
 def train():
     model = YOLO("yolov8n.pt")
     result = model.train(
-        data="C:\\Users\\original\\PycharmProjects\\Project\\Security System\\datasets\\Final_Prototype\\data.yaml",
+        data=str(BASE_DIR / "datasets" / "Final_Prototype" / "data.yaml"),
         epochs=100,
         imgsz=416,
         batch=32,
@@ -20,17 +28,15 @@ def train():
     print(f"success train, check in the result in here : {result.save_dir}")
 
 
-'''
-if name == "main":
-    train()
-'''
 from visuals import draw_frame
 
-model1 = YOLO("C:\\Users\\original\\PycharmProjects\\Project\\Security System\\runs\\detect\\train\\weights\\best.pt")
-model2 = YOLO("yolov8n-pose.pt")
+model1 = YOLO(str(BASE_DIR / "runs" / "detect" / "train" / "weights" / "best.pt"))  # custom pistol detector
+model2 = YOLO("yolov8n-pose.pt")  # pretrained pose model (auto-downloaded)
 
-import serial
 '''
+# Planned: rotate a camera mount toward the gun via an Arduino over serial.
+import serial
+
 def gun_place(gun_box):
     motor = serial.Serial('COM3', 11055)
     gx1, gy1, gx2, gy2 = gun_box
@@ -131,7 +137,7 @@ def show():
                     right_angle = calculate_angle(right_wrist, right_elbow, right_shoulder)
 
                     # ADDED: if either arm is in threatening position
-                    if left_angle > 150 or right_angle > 150 and gun_detected == True:
+                    if (left_angle > 150 or right_angle > 150) and gun_detected:
                         threatening = True
                         score += 3
 
@@ -153,7 +159,8 @@ def show():
                 both_models = pose_frame
 
                 # ADDED: beep sound - 1000hz frequency, 500ms duration
-                winsound.Beep(1000, 300)
+                if winsound:
+                    winsound.Beep(1000, 300)
 
 
             else:
@@ -179,4 +186,9 @@ def show():
 
 
 
-show()
+if __name__ == "__main__":
+    import sys
+    if "--train" in sys.argv:
+        train()
+    else:
+        show()

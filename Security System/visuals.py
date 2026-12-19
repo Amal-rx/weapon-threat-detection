@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import time
 
-#"visuals was made by AI"
+# HUD overlay (this file) was generated with AI assistance.
 
 # ─── palette ────────────────────────────────────────────────────────────────
 COLOR_BG        = (15,  15,  20)       # near-black

@@ -1,13 +1,16 @@
-#this code has been taken from the AI to seperate randomly the trian sample from the test sample
+# Splits a Roboflow export (train/ only) into an 80/20 train/val set for YOLO.
+# Drafted with AI assistance. The split used for training was done by hand;
+# this script has since been fixed (label filenames were built incorrectly).
 import os
 import random
 import shutil
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
 
-#Funny thing I spent time debugging it so then I quit it and did the shoveling by hand, so no AI code was used, Yeppi!!!
 
 # 1. THE ROOT (Using your confirmed folder name)
-root_dir = r"C:\Users\original\OneDrive\Desktop\Project\Security System\datasets\Pistols.v1-resize-416x416.yolo26"
+root_dir = str(BASE_DIR / "datasets" / "Pistols.v1-resize-416x416.yolo26")
 
 # 2. THE SOURCES (Where your data is hiding right now)
 sources = [
@@ -18,7 +21,7 @@ sources = [
 ]
 
 # 3. THE TARGET (Where the 80/20 mix will be created)
-output_root = os.path.join(root_dir, "dataset", "Final_Prototype")
+output_root = str(BASE_DIR / "datasets" / "Final_Prototype")
 
 # --- START THE ACTION ---
 
@@ -36,7 +39,7 @@ for source in sources:
 
         for img_name in images:
             img_path = os.path.join(source["img"], img_name)
-            file_label_name = os.path.splitext(img_name)
+            file_label_name = os.path.splitext(img_name)[0]
             label_name = f"{file_label_name}.txt"
             lbl_path = os.path.join(source["lbl"], label_name)
             all_pairs.append((img_path, lbl_path))
